@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيدلاني الذي لا يُهزم - 5 أسئلة استراتيجية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* SERENE STRATEGIC CODEX™ - V3.0 STYLESHEET */
+        :root {
+            --serene-indigo: #4338CA;
+            --serene-blue-sky: #38BDF8;
+            --serene-teal-success: #14B8A6;
+            --serene-amber-warning: #F59E0B;
+            --background-white: #FFFFFF;
+            --background-offwhite: #f8fafc;
+            --background-soft-indigo: #EEF2FF;
+            --text-light: #FFFFFF;
+            --text-dark: #111827;
+            --text-subtle: #374151;
+            --border-light: #E5E7EB;
+            --shadow-primary: rgba(67, 56, 202, 0.08);
+            --font-main: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        /* Progress Bar Styles (Hidden) */
+        .progress-container {
+            display: none;
+        }
+
+        /* Slide Number Styles */
+        .slide-number {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--serene-indigo), #312e81);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--serene-indigo);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fullscreen-btn:hover {
+            background: #312e81;
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(67, 56, 202, 0.4);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 20px 0;
+            background-color: var(--background-offwhite);
+            color: var(--text-dark);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-align: center;
+        }
+
+        .slide-container {
+            width: 1300px;
+            min-width: 1300px;
+            max-width: 1300px;
+            min-height: 900px;
+            margin: 40px auto;
+            background-color: var(--background-white);
+            box-shadow: 0 20px 40px -10px var(--shadow-primary);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            page-break-after: always;
+        }
+        
+        /* Ensure fixed width on all screen sizes */
+        @media (max-width: 1320px) {
+            .slide-container {
+                width: 1300px;
+                min-width: 1300px;
+                max-width: 1300px;
+            }
+        }
+        
+        .author-watermark {
+            position: fixed; top: 50%; right: 20px;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: bottom right; color: #d1d5db;
+            font-weight: 700; font-size: 16px; letter-spacing: 2px;
+            z-index: 1000; opacity: 0.7; pointer-events: none;
+        }
+        
+        .slide-header {
+            background: linear-gradient(135deg, #312e81 0%, var(--serene-indigo) 100%);
+            color: var(--text-light); padding: 15px 65px;
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+        }
+        .slide-header .module-name { font-weight: 700; font-size: 18px; }
+        .slide-header .chapter-name { font-size: 16px; opacity: 0.8; }
+        
+        .slide-footer {
+            background-color: #F9FAFB; color: var(--text-subtle); padding: 12px 65px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 14px; border-top: 1px solid var(--border-light);
+            margin-top: auto; flex-shrink: 0;
+        }
+        .footer-left { font-weight: 700; color: var(--serene-indigo); }
+        .footer-left .tip-icon { margin-left: 8px; }
+        .footer-right { font-style: italic; }
+
+        .slide-content { padding: 50px 65px; flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; }
+        
+        h1, h2, h3, h4 { color: var(--serene-indigo); margin-top: 0; line-height: 1.4; font-weight: 700; text-align: center; }
+        h1 { font-size: 56px; text-align: center; margin-bottom: 15px; }
+        h2 { font-size: 42px; border-bottom: 3px solid var(--background-soft-indigo); padding-bottom: 15px; margin-bottom: 25px; text-align: center; }
+        h3 { font-size: 28px; margin-bottom: 15px; color: #312e81; text-align: center; }
+        h4 { font-size: 22px; color: #4338ca; margin-bottom: 10px; text-align: center; }
+        p { margin-bottom: 15px; font-size: 22px; max-width: 90%; color: var(--text-subtle); text-align: center; margin-left: auto; margin-right: auto; }
+        ul, ol { padding-right: 25px; font-size: 22px; text-align: center; list-style-position: inside; }
+        li { margin-bottom: 15px; text-align: center; }
+        strong { color: var(--serene-indigo); font-weight: 700; }
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; width: 100%; align-items: start; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+
+        .card {
+            background-color: var(--background-soft-indigo); border: 1px solid transparent; border-radius: 12px;
+            padding: 25px; display: flex; flex-direction: column; 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px var(--shadow-primary); border-color: var(--serene-indigo); }
+        .card .icon { font-size: 40px; color: var(--serene-indigo); margin-bottom: 15px; }
+        .card h3 { margin-top: 0; font-size: 24px; color: #312e81;}
+        .card p { font-size: 18px; text-align: justify; }
+
+        .highlight-box {
+            background-color: var(--background-soft-indigo); border-right: 5px solid var(--serene-indigo);
+            padding: 25px; margin: 25px 0; border-radius: 8px 0 0 8px;
+        }
+        .highlight-box p { font-size: 20px; font-weight: 500; color: #312e81; margin: 0; max-width: 100%; text-align: justify; }
+        
+        .title-slide-content { justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, var(--serene-indigo) 0%, #312e81 100%); padding: 80px 65px; }
+        .title-slide-content h1 { font-size: 64px; color: var(--text-light); text-shadow: 0 2px 10px rgba(0,0,0,0.2);}
+        .title-slide-content .subtitle { font-size: 28px; color: #c7d2fe; opacity: 0.9; max-width: 80%; margin: 15px auto 0 auto;}
+        
+        .animated { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.2s; } .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        .post-container {
+            border: 1px solid var(--border-light); border-radius: 12px;
+            margin-top: 15px; background-color: #f9fafb;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        .post-container .post-header {
+            background-color: var(--background-soft-indigo);
+            padding: 15px 25px;
+            font-weight: 700; color: var(--serene-indigo);
+            border-bottom: 1px solid var(--border-light);
+            border-radius: 12px 12px 0 0;
+            display: flex; align-items: center;
+        }
+        .post-container .post-header .icon { margin-left: 10px; font-size: 20px; }
+        .post-container .post-body { padding: 25px; }
+        .post-container .post-body p { font-size: 20px; max-width: 100%; margin-bottom: 15px; text-align: justify; }
+
+    </style>
+</head>
+<body>
+
+<!-- Fullscreen Button -->
+<button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="عرض بالشاشة الكاملة">
+    <i class="fas fa-expand" id="fullscreenIcon"></i>
+</button>
+
+<div class="author-watermark">إعداد: الصيدلاني عمرو النجار</div>
+
+<!-- Slide 1: Title -->
+<div class="slide-container">
+    <div class="slide-number">1 / 9</div>
+    <div class="slide-content title-slide-content">
+        
+        <div class="animated" style="width: 100%;">
+            <p style="font-size: 20px; color: #a5b4fc; margin-bottom: 5px; letter-spacing: 2px; text-transform: uppercase;">
+                دليل النجاة في عصر الآلة
+            </p>
+            <h1 style="font-size: 64px; margin: 0; line-height: 1.2; text-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                الصيدلاني الذي لا يُهزم
+            </h1>
+            <p class="subtitle" style="font-size: 26px; max-width: 70%; margin-top: 15px;">
+                5 أسئلة استراتيجية تثبت أن عقلك البشري أقوى من أي ذكاء اصطناعي
+            </p>
+        </div>
+
+        <div class="animated delay-1" style="width: 80%; height: 2px; background: linear-gradient(to left, transparent, #a5b4fc, transparent); margin: 40px auto;"></div>
+
+        <div class="animated delay-2" style="display: flex; justify-content: center; align-items: center; gap: 20px; width: 100%; margin-top: 20px; text-align: center;">
+             <div style="background-color: rgba(255,255,255,0.05); padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); min-height: 180px; display: flex; flex-direction: column; justify-content: center; width: 500px;">
+                <i class="fas fa-user-shield" style="font-size: 48px; color: var(--serene-blue-sky); margin-bottom: 15px;"></i>
+                <p style="color: var(--text-light); font-size: 28px; font-weight: 700; margin:0;">إعداد: الصيدلاني عمرو النجار</p>
+                <p style="color: #a5b4fc; font-size: 18px; margin-top: 8px; opacity: 0.9; line-height: 1.4;">صيدلاني وخبير استراتيجيات المحتوى الرقمي</p>
+             </div>
+        </div>
+        
+        <div class="animated delay-3" style="margin-top: 50px;">
+            <p style="font-size: 16px; color: #a5b4fc; opacity: 0.8; white-space: nowrap;">
+                هذا الملف هو رد استراتيجي على دراسة GPT-5 <br>وهو خارطة طريق لتعزيز قيمتنا التي لا يمكن للآلة تقليدها.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Slide 2: The Premise -->
+<div class="slide-container">
+    <div class="slide-number">2 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">المقدمة: الحرب الجديدة</div>
+        <div class="chapter-name">الفصل الأول: الآلة الحاسبة مقابل عالم الرياضيات</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">المعركة الحقيقية ليست "إنسان ضد آلة"</h2>
+        <p class="animated delay-1">الدراسات مثل GPT-5 أثبتت أن الذكاء الاصطناعي أصبح آلة حاسبة خارقة <br> قادرة على حساب "الجواب الصح" بسرعة تفوق أي خبير .. <br>لكن هذا الخبر ليس تهديدا .. إنما توضيح لمكانتنا الحقيقية ..</p>
+        
+        <div class="grid-2" style="margin-top: 30px;">
+            <div class="card animated delay-2">
+                <div class="icon"><i class="fas fa-calculator"></i></div>
+                <h3>الآلة الحاسبة <br>(الذكاء الاصطناعي)</h3>
+                <p style="text-align: center;">مهمتها تنفيذ الأوامر .. <br>هي تحسب وتجيب على "ماذا؟" (What?)<br>لو أعطيتها أرقاما = ستعطيك ناتجا .. <br>لو أعطيتها أعراضا = ستعطيك تشخيصا محتملا .. <br> هي أداة تنفيذية بحتة ..</p>
+            </div>
+            <div class="card animated delay-3">
+                <div class="icon"><i class="fas fa-infinity"></i></div>
+                <h3>عالم الرياضيات <br>(الصيدلاني الخبير)</h3>
+                <p style="text-align: center;">مهمته طرح الأسئلة الصحيحة .. <br> هو يفهم "لماذا؟" (Why?) و "ماذا لو؟" (What if?) .. <br> وهو لا يرى الأرقام فقط .. <br>بل يرى النموذج (Pattern) الذي وراءها .. <br> هو عقل استراتيجي ونقدي ..</p>
+            </div>
+        </div>
+        <div class="highlight-box animated delay-4" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة <br> </strong> قيمتك كصيدلاني لم تعد في قدرتك على "تذكر" المعلومة .. <br> بل في قدرتك على "استخدام" المعلومة بحكمة .. <br> الأسئلة الخمسة التالية هي تدريب لعقلك ليعمل كـ "عالم رياضيات" .. <br> وليس مجرد "آلة حاسبة" متطورة ..</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">لا تتنافس مع الآلة في ملعبها. أجبرها على اللعب في ملعبك.</div>
+    </div>
+</div>
+
+
+<!-- Slide 3: Question 1 -->
+<div class="slide-container">
+    <div class="slide-number">3 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الأسلحة الاستراتيجية الخمسة</div>
+        <div class="chapter-name">السؤال الأول: سؤال السياق</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">1. سؤال السياق: "لماذا" وليس فقط "ماذا"؟</h2>
+        <p class="animated delay-1">الذكاء الاصطناعي خبير في الإجابة على سؤال "ماذا؟" <br>لكنه غالبا ما يكون أعمى عن سؤال "لماذا؟" .. <br>مهمتك هي بناء السياق الكامل الذي لا تراه الآلة ..</p>
+        
+        <div class="post-container animated delay-2">
+            <div class="post-header" style="text-align: center; display: flex; align-items: center; justify-content: center;"><i class="fas fa-vial icon" style="margin-left: 10px;"></i> مثال عملي: مريض يطلب "أوميبرازول"</div>
+            <div class="post-body" style="padding: 0;">
+                <div class="grid-2" style="gap: 0;">
+                    <div style="padding: 25px; border-left: 1px solid var(--border-light);">
+                        <h4 style="text-align: center;"><i class="fas fa-robot"></i> جواب الذكاء الاصطناعي <br>(الـ "ماذا")</h4>
+                        <p style="font-size: 18px; text-align: center;">"أوميبرازول هو PPI يستخدم لعلاج الحرقة وقرحة المعدة .. <br>الجرعة المعتادة هي 20 ملغ مرة يوميا قبل الأكل <br>هل تريد معلومات إضافية عن الأعراض الجانبية؟"</p>
+                        <p style="font-size: 16px; color: #9ca3af; text-align: center;"><em>جواب دقيق، صحيح علميا، ولكنه سطحي ..</em></p>
+                    </div>
+                    <div style="padding: 25px; background-color: var(--background-soft-indigo);">
+                        <h4 style="text-align: center;"><i class="fas fa-user-md"></i> جواب الصيدلاني الخبير <br>(الـ "لماذا")</h4>
+                        <p style="font-size: 18px; text-align: center;">"تمام. بس ممكن أسألك، ليش محتاج الأوميبرازول اليوم بالذات؟ <br>هل الحرقة إشي جديد عليك ولا متكرر؟ <br>هل في أي أعراض ثانية زي صعوبة بلع أو فقدان وزن؟ <br>لأنه لو المشكلة بسيطة، ممكن حل مؤقت يكون كافي .. <br>بس لو إشي ثاني، لازم نوجهك صح .."</p>
+                        <p style="font-size: 16px; color: var(--serene-indigo); text-align: center;"><em>جواب يبني سياقا، يستبعد المخاطر، يقدم رعاية حقيقية ..</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-3" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة الاستراتيجية</strong> <br>الآلة تعطيك "ورقة معلومات الدواء" (Leaflet) .. <br>أنت تقدم "خطة رعاية صيدلانية" (Pharmaceutical Care Plan) .. <br>الفرق بينهما هو كل شيء .. </p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">قيمتك لا تكمن في معرفة الجواب، بل في طرح السؤال الذي يكشف المشكلة الحقيقية.</div>
+    </div>
+</div>
+
+<!-- Slide 4: Question 2 -->
+<div class="slide-container">
+    <div class="slide-number">4 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الأسلحة الاستراتيجية الخمسة</div>
+        <div class="chapter-name">السؤال الثاني: سؤال النية</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">2. سؤال النية: هل تسأل لتنفيذ أمر أم لتوجيه قرار؟</h2>
+        <p class="animated delay-1">الآلة تجيب على السؤال الذي تطرحه بالحرف .. <br>قيمتك تكمن في صياغة السؤال الذي يكشف عن الحل الأمثل، وليس فقط الجواب الأسرع .. <br>وهذا هو الفرق بين سؤال "الموظف" وسؤال "القائد" ..</p>
+        
+        <div class="post-container animated delay-2">
+            <div class="post-header" style="text-align: center; display: flex; align-items: center; justify-content: center;"><i class="fas fa-exclamation-triangle icon" style="margin-left: 10px;"></i> دراسة JAMA الصادمة: أطباء خبراء + AI = تحسن 2% فقط!</div>
+            <div class="post-body">
+                <p style="text-align: center;">في دراسة نشرتها مجلة JAMA، وجدوا أن الأطباء الخبراء عندما استخدموا ChatGPT-4 <br> تحسنت دقة تشخيصهم بنسبة 2% فقط. لماذا؟</p>
+                <ul style="font-size: 20px; text-align: center; list-style-position: inside;">
+                    <li><strong>الجهل بلغة الآلة:</strong> كانوا يسألون أسئلة سطحية (مثل جوجل) = فحصلوا على إجابات سطحية.</li>
+                    <li><strong>الغرور البشري (Ego):</strong> عندما كان الـ AI يقدم تشخيصا صحيحا لكنه غريب <br>كانوا يرفضونه ويثقون بحدسهم القديم... ويقعون في الخطأ.</li>
+                </ul>
+                <p style="text-align: center;">هذه الدراسة ليست عن الأطباء، إنها عنا. الـ AI أداة تكشف نقاط ضعفنا، لا تغطيها.</p>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-3" style="margin-top: 40px; border-right-color: var(--serene-teal-success); background-color: #F0FDFA;">
+             <p style="color: #0f766e; text-align: center;"><strong>الخلاصة الاستراتيجية <br> </strong> قوتك ليست في "إيجاد" المعلومة <br>بل في "هندسة" السؤال (Prompt Engineering) <br>الذي يجبر الآلة على التفكير كشريك استراتيجي <br>وفي "التواضع" الكافي لتصديق إجابتها حتى لو خالفت توقعاتك ..</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">الجواب الصحيح للسؤال الخطأ لا قيمة له.</div>
+    </div>
+</div>
+
+<!-- Slide 5: Question 3 -->
+<div class="slide-container">
+    <div class="slide-number">5 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الأسلحة الاستراتيجية الخمسة</div>
+        <div class="chapter-name">السؤال الثالث: سؤال النقد</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">3. سؤال النقد: هل هذا "صحيح" أم "مفيد"؟</h2>
+        <p class="animated delay-1">الذكاء الاصطناعي خبير في إنتاج معلومات "صحيحة" (Factually Correct) .. <br>لكن مهمتك هي تحديد ما إذا كانت هذه المعلومة "مفيدة" (Contextually Useful) للمريض الذي أمامك الآن ..</p>
+        
+        <div class="grid-2" style="margin-top: 30px;">
+            <div class="card animated delay-2">
+                <div class="icon"><i class="fas fa-info-circle"></i></div>
+                <h3>المعلومة (Information) <br> عالم الـ AI</h3>
+                <p style="text-align: center;">"دراسة جديدة أثبتت أن المكمل X يخفض الكوليسترول بنسبة 15%".<br><br>هذه حقيقة .. <br>الـ AI يستطيع تلخيصها وتقديمها لك في ثوانٍ .. <br>إنه لا يملك القدرة على التشكيك في مدى ملاءمتها ..</p>
+            </div>
+            <div class="card animated delay-3">
+                <div class="icon"><i class="fas fa-book-reader"></i></div>
+                <h3>الحكمة (Wisdom) <br> عالمك أنت</h3>
+                <p style="text-align: center;">"صحيح، لكن هذه الدراسة تمت على عينة صغيرة وغير عشوائية <br>وممولها هو الشركة المصنعة للمكمل .. <br>والأهم، هذا المريض بالذات يأخذ دواء يتعارض مع هذا المكمل" ..<br><br>هذا هو التفكير النقدي (Critical Appraisal) <br>الذي يضيف قيمة حقيقية ..</p>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-4" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة الاستراتيجية <br> <br> </strong> الآلة تعطيك "الخلاصة" (The Abstract) ..<br>أنت تقدم "التحليل النقدي" (The Critique) .. <br> <br> أنت كصيدلاني لست مجرد ناقل للمعلومة <br> أنت الآن "حارس البوابة" لجودتها وملاءمتها ..</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">المعلومة متاحة للجميع، لكن الحكمة حكرٌ على الخبراء.</div>
+    </div>
+</div>
+
+<!-- Slide 6: Question 4 -->
+<div class="slide-container">
+    <div class="slide-number">6 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الأسلحة الاستراتيجية الخمسة</div>
+        <div class="chapter-name">السؤال الرابع: سؤال الدمج</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">4. سؤال الدمج: ما الذي لا تراه الآلة؟</h2>
+        <p class="animated delay-1">الـ AI يرى فقط البيانات التي تعطيه إياها (النص، الصورة) .. <br> أنت ترى العالم الكامل حول هذه البيانات .. <br>مهمتك هي دمج البيانات الرقمية مع البيانات البشرية ..</p>
+        
+        <div class="post-container animated delay-2">
+            <div class="post-header" style="text-align: center; display: flex; align-items: center; justify-content: center;"><i class="fas fa-motorcycle icon" style="margin-left: 10px;"></i> استعارة السكوتر: أنت السائق، والـ AI هو المركبة</div>
+            <div class="post-body" style="padding: 0;">
+                <div class="grid-2" style="gap: 0;">
+                    <div style="padding: 25px; border-left: 1px solid var(--border-light);">
+                        <h4 style="text-align: center;"><i class="fas fa-robot"></i> الـ AI (السكوتر)</h4>
+                        <p style="font-size: 18px; text-align: center;">هو يملك السرعة والكفاءة ..<br> يمكنه أن "يوصلك" من النقطة أ إلى النقطة ب <br>(من سؤال إلى جواب) بسرعة خارقة .. <br>لكنه لا يعرف شيئا عن الطريق نفسه ..</p>
+                    </div>
+                    <div style="padding: 25px; background-color: var(--background-soft-indigo);">
+                        <h4 style="text-align: center;"><i class="fas fa-map-signs"></i> أنت (السائق الخبير)</h4>
+                        <p style="font-size: 18px; text-align: center;">أنت تعرف الطريق .. <br>تعرف الاختصارات، وتعرف الشوارع المزدحمة التي يجب تجنبها .. <br>والأهم، أنت ترى ما لا يظهر على الخريطة: <br>لغة جسد المريض، نبرة صوته، الوضع الاقتصادي الذي يمر به.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-3" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة الاستراتيجية <br><br> </strong> الـ AI يقدم "التشخيص في الفراغ" (Diagnosis in a vacuum) .. <br>أنت تقدم "التشخيص في الواقع" (Diagnosis in reality) .. <br> <br> أنت تدمج بيانات الآلة مع بيانات الحواس الخمس .. <br>وهذا ما يصنع الفارق بين التوصية المقبولة والتوصية المثالية ..</p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">لا تكن مجرد راكب. كن السائق الذي يوجه المركبة ببراعة.</div>
+    </div>
+</div>
+
+<!-- Slide 7: Question 5 -->
+<div class="slide-container">
+    <div class="slide-number">7 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الأسلحة الاستراتيجية الخمسة</div>
+        <div class="chapter-name">السؤال الخامس: سؤال القلب</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">5. سؤال القلب: هل أنا أقدم "نصا" أم "راحة بال"؟</h2>
+        <p class="animated delay-1">الذكاء الاصطناعي يستطيع كتابة "النص المثالي" لتقديم النصيحة .. لكنه لا يملك قلبا .. <br>مهمتك هي تقديم المعلومة مغلفة بالتعاطف والأمان العاطفي .. <br> وهو ما يبحث عنه المريض الخائف حقا .. </p>
+        
+        <div class="post-container animated delay-2">
+            <div class="post-header" style="text-align: center; display: flex; align-items: center; justify-content: center;"><i class="fas fa-hand-holding-heart icon" style="margin-left: 10px;"></i> مثال عملي: مريض يبدأ دواء بيولوجي جديد (حقن)</div>
+            <div class="post-body" style="padding: 0;">
+                <div class="grid-2" style="gap: 0;">
+                    <div style="padding: 25px; border-left: 1px solid var(--border-light);">
+                        <h4 style="text-align: center;"><i class="fas fa-robot"></i> نص الذكاء الاصطناعي (المعلومة)</h4>
+                        <p style="font-size: 18px; text-align: center;">"هذه الحقنة تستخدم لعلاج مرضك .. يجب حفظها في الثلاجة .. <br>قبل الاستخدام، اتركها تصل لدرجة حرارة الغرفة لمدة 30 دقيقة ..<br> قم بتطهير الجلد وحقنها تحت الجلد في منطقة البطن أو الفخذ .. <br>الأعراض الجانبية المحتملة تشمل .. "</p>
+                        <p style="font-size: 16px; color: #9ca3af; text-align: center;"><em>نص مثالي، دقيق علميا، وبارد كالثلج.</em></p>
+                    </div>
+                    <div style="padding: 25px; background-color: var(--background-soft-indigo);">
+                        <h4 style="text-align: center;"><i class="fas fa-user-md"></i> حوار الصيدلاني الخبير (الحكمة)</h4>
+                        <p style="font-size: 18px; text-align: center;">"أنا عارف إنه فكرة الحقن بالبداية ممكن تكون مقلقة شوي .. <br>هذا شعور طبيعي جدا ومتوقع انه يصير معك .. <br>قبل ما نحكي عن الدوا نفسه، خليني أحكيلك إنه أنا هون معك خطوة بخطوة .. <br>شو أكبر إشي مخوفك بالموضوع؟ خلينا نحكي فيه بالأول .. "</p>
+                        <p style="font-size: 16px; color: var(--serene-indigo); text-align: center;"><em>حوار يبدأ من حيث يقف المريض (الخوف)، ويقدم الأمان قبل المعلومة.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-3" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة الاستراتيجية <br></strong> <br> الآلة تقدم "معلومات" .. <br>أنت تقدم "أمانا عاطفيا" (Emotional Safety) .. <br>في لحظات الخوف والقلق، يبحث المريض عن الثاني، وليس الأول .. </p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">الناس ستنسى ما قلت، لكنهم لن ينسوا أبدا كيف جعلتهم يشعرون.</div>
+    </div>
+</div>
+
+<!-- Slide 8: The Synthesis -->
+<div class="slide-container">
+    <div class="slide-number">8 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الخلاصة التنفيذية</div>
+        <div class="chapter-name">الفصل الثاني: من صيدلاني إلى قائد فكري</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">النموذج المتكامل: كيف تجمع الأسلحة الخمسة؟</h2>
+        <p class="animated delay-1" style="text-align: center;">هذه الأسئلة ليست مجرد تكتيكات منفصلة، إنما "نظام تشغيل" جديد لعقلك .. <br>إنها تحولك من مجرد منفذ إلى قائد فكري حقيقي في مجالك ..</p>
+        
+        <div class="post-container animated delay-2" style="background-color: white; padding: 40px; text-align: center;">
+            <i class="fas fa-shield-alt" style="font-size: 64px; color: var(--serene-indigo); margin-bottom: 20px;"></i>
+            <h3 style="font-size: 32px; color: #312e81;">حصن الصيدلاني الذي لا يُهزم <br> </h3>
+            <p style="font-size: 20px; text-align: center;"> <br>هذه هي الركائز الخمس التي تبني قيمتك التي لا يمكن أتمتتها:</p>
+            <ol style="font-size: 24px; list-style-type: none; padding-right: 0; text-align: center; max-width: 80%; margin: 30px auto 0 auto;">
+                <li style="display: flex; align-items: center; margin-bottom: 25px; justify-content: center;">
+                    <span style="font-size: 32px; color: var(--serene-indigo); margin-left: 20px; font-weight: 700;">1.</span>
+                    <div><strong>اسأل عن السياق:</strong> لتفهم المشكلة الحقيقية وراء الطلب.</div>
+                </li>
+                 <li style="display: flex; align-items: center; margin-bottom: 25px; justify-content: center;">
+                    <span style="font-size: 32px; color: var(--serene-indigo); margin-left: 20px; font-weight: 700;">2.</span>
+                    <div><strong>اسأل بنية القائد:</strong> لتجبر الآلة على التفكير معك، لا بدلا منك.</div>
+                </li>
+                 <li style="display: flex; align-items: center; margin-bottom: 25px; justify-content: center;">
+                    <span style="font-size: 32px; color: var(--serene-indigo); margin-left: 20px; font-weight: 700;">3.</span>
+                    <div><strong>اسأل بنقد:</strong> لتفلتر المعلومات وتضيف طبقة الحكمة.</div>
+                </li>
+                 <li style="display: flex; align-items: center; margin-bottom: 25px; justify-content: center;">
+                    <span style="font-size: 32px; color: var(--serene-indigo); margin-left: 20px; font-weight: 700;">4.</span>
+                    <div><strong>اسأل لدمج الواقع:</strong> لتربط البيانات الرقمية بالواقع الإنساني.</div>
+                </li>
+                 <li style="display: flex; align-items: center; margin-bottom: 25px; justify-content: center;">
+                    <span style="font-size: 32px; color: var(--serene-indigo); margin-left: 20px; font-weight: 700;">5.</span>
+                    <div><strong>اسأل بقلب:</strong> لتقدم الأمان العاطفي الذي لا يقدر بثمن.</div>
+                </li>
+            </ol>
+        </div>
+
+        <div class="highlight-box animated delay-3" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>التحول النهائي <br> <br> </strong> هذه الأسئلة تحولك من "مزود خدمة" (Service Provider) .. <br> إلى "شريك استراتيجي في صحة المريض" (Strategic Health Partner) .. <br>وهذا هو الدور الذي لن تتم أتمتته أبدا .. </p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">الآلة تجيب على الأسئلة. القائد يعرف ما هي الأسئلة التي يجب طرحها.</div>
+    </div>
+</div>
+
+<!-- Slide 9: The Final Choice -->
+<div class="slide-container">
+    <div class="slide-number">9 / 9</div>
+    <div class="slide-header">
+        <div class="module-name">الخاتمة النهائية</div>
+        <div class="chapter-name">الفصل الأخير: هويتك الجديدة</div>
+    </div>
+    <div class="slide-content">
+        <h2 class="animated">أنت لست في سباق مع الآلة. أنت في سباق مع نسختك القديمة.</h2>
+        <p class="animated delay-1" style="text-align: center;">عصر "حفظ المعلومات" انتهى رسميا .. <br> نحن الآن في عصر "الذكاء المعزَّز" (Augmented Intelligence) .. <br>والمعركة القادمة ليست بين الصيدلاني والـ AI، بل بين نوعين من الصيادلة:</p>
+        
+        <div class="grid-2" style="margin-top: 30px;">
+            <div class="card animated delay-2">
+                <div class="icon"><i class="fas fa-running" style="color: var(--warning-red);"></i></div>
+                <h3 style="color: #991B1B;">الصيدلاني الذي ينافس الآلة</h3>
+                <p style="text-align: center;"> يدافع عن الطرق القديمة .. <br> يرى الـ AI كتهديد وخطر على خبرته .. <br>يحاول أن يكون أسرع منها في استرجاع المعلومات .. <br>مصيره، للأسف، أن يصبح مثل Nokia في عالم الـ iPhone .. </p>
+            </div>
+            <div class="card animated delay-3">
+                <div class="icon"><i class="fas fa-crown" style="color: var(--success-green);"></i></div>
+                <h3 style="color: #047857;">الصيدلاني الذي يقود الآلة</h3>
+                <p style="text-align: center;">يستخدم الـ AI كامتداد لعقله وخبرته ..<br> يراه كأقوى مساعد شخصي تم اختراعه .. <br>يركز على طرح الأسئلة الأذكى، ونقد الأجوبة .. <br> يضيف اللمسة الإنسانية التي لا يمكن أتمتتها ..</p>
+            </div>
+        </div>
+
+        <div class="highlight-box animated delay-4" style="margin-top: 40px;">
+             <p style="text-align: center;"><strong>الخلاصة النهائية <br> <br> </strong> قوتك لم تعد في "ماذا تعرف"، بل في "كيف تفكر" .. <br>قوتك هي قدرتك على طرح السؤال الأذكى ونقد الجواب بتواضع .. <br>ودمج الحكمة مع المعلومة وتقديم الأمان مع النصيحة ..</p>
+        </div>
+        
+        <p class="animated delay-4" style="text-align: center; font-size: 24px; font-weight: 500; margin-top: 30px;">المستقبل ليس للصيدلاني الذي يحاول أن يعرف كل شيء .. <br> المستقبل للصيدلاني الذي يستطيع، بمساعدة الآلة، أن يفهم أي شيء .. <br><strong> <br>كن القائد، لا المستخدم .. <br> كن العقل، لا مجرد اليدين .. </strong></p>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> الحكمة</div>
+        <div class="footer-right">الآلة هي امتداد لقوتك، ليست بديلا عن عقلك.</div>
+    </div>
+</div>
+
+
+<!-- Slide 10: The Strategic Conclusion -->
+<div class="slide-container">
+    <div class="slide-number">10 / 12</div>
+    <div class="slide-header">
+        <div class="module-name">القسم الأخير: الخاتمة التحويلية</div>
+        <div class="chapter-name">الفصل: القرار المصيري</div>
+    </div>
+    <div class="slide-content" style="text-align: center; justify-content: center;">
+        <i class="fas fa-crown" style="font-size: 100px; color: #f59e0b; margin-bottom: 20px;"></i>
+        <h2 class="animated">من اليوم... أنت القائد الجديد في عصر الذكاء الاصطناعي</h2>
+        <p class="animated delay-1">زميلي، زميلتي، وصلنا لنهاية هذه الخطة، لكنها في الحقيقة بداية رحلتك كقائد .. <br> أنت الآن لا تملك مجرد معلومات، أنت تملك "خطة معركة" .. <br>أنت لم تقرأ مجرد نصائح، بل تسلّحت بـ "ترسانة" من الأسئلة الاستراتيجية .. <br> القادرة على تحويلك إلى صيدلاني لا يُهزم ..</p>
+
+        <p class="animated delay-2">التطورات القادمة في الذكاء الاصطناعي، وهي قادمة لا محالة، لم تعد مجرد تهديد .. <br>هي الآن فرصتك الذهبية لتثبت للعالم كله، ولمجتمعك، ولنفسك .. <br> أن الصيدلاني الأردني هو عالم، ومستشار، وقائد، وحصن منيع في عصر الآلة .. </p>
+
+        <div class="highlight-box animated delay-3" style="margin-top:20px;">
+             <p style="text-align: center;"><strong>السؤال المصيري الذي أتركه لك الآن <br> ليس "ماذا ستفعل؟" .. بل "من ستكون؟" <br> </strong><br>هل ستكون الصيدلاني الذي ينافس الآلة في ملعبها .. <br> أم القائد الذي يجبر الآلة على اللعب في ملعبك؟ <br> 	القرار قرارك .. والقيادة تبدأ بسؤال .. اطرحه .. الآن .. </p>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> JPC JO TIP</div>
+        <div class="footer-right">القيادة ليست منصبا، بل هي قرار وفعل.</div>
+    </div>
+</div>
+
+<!-- Slide 11: The Call to Action (E-book Version - Direct Link) -->
+<div class="slide-container">
+    <div class="slide-number">11 / 12</div>
+     <div class="slide-header">
+        <div class="module-name">الخطوة التالية</div>
+        <div class="chapter-name">الانضمام إلى مجتمع القادة</div>
+    </div>
+    <div class="slide-content" style="background-color: var(--background-soft-indigo); text-align: center; justify-content: center; padding: 60px;">
+        <i class="fas fa-rocket" style="font-size: 80px; color: var(--serene-indigo); margin-bottom: 25px;"></i>
+        <h2 class="animated" style="color: var(--serene-indigo); border: none; font-size: 48px;">رحلتك كقائد تبدأ الآن... بنقرة واحدة</h2>
+        <p class="animated delay-1" style="color: var(--text-subtle); font-size: 24px; max-width: 85%; margin: 0 auto;">لقد امتلكت الآن الخطة المعرفية .. <br>لكن المعرفة الحقيقية تتضاعف .. <br>عندما تكون جزءا من مجتمع نخبوي يشاركك نفس الشغف والطموح ..</p>
+        <p class="animated delay-2" style="color: var(--text-dark); font-size: 24px; max-width: 85%; margin: 20px auto 0 auto;">لهذا السبب، ندعوك لتجاوز حدود هذا الكتاب الإلكتروني .. <br> والانضمام إلى المركز الحيوي لنخبة صيادلة الأردن .. </p>
+        
+        <div class="animated delay-3" style="margin-top: 35px; background-color: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
+             <p style="margin-top:0; font-size: 22px; color: var(--text-dark);">انقر على الزر أدناه لتكون جزءا من المستقبل:</p>
+            
+            <a href="https://linktr.ee/jpc.jo" target="_blank" style="display: inline-block; background-color: var(--serene-indigo); color: white; text-decoration: none; border: 2px solid transparent; padding: 15px 40px; border-radius: 50px; font-size: 28px; font-weight: 700; margin-top: 10px; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='scale(1.05)'; this.style.backgroundColor='#312e81';" onmouseout="this.style.transform='scale(1)'; this.style.backgroundColor='var(--serene-indigo)';">
+                <i class="fab fa-telegram-plane" style="margin-left: 10px;"></i> انضم إلى نخبة JPC JO الآن
+            </a>
+
+            <p style="font-size: 18px; margin-top:20px; color: var(--text-subtle);">سيأخذك هذا الرابط إلى مركزنا الرئيسي على <strong>Linktree</strong>، <br>حيث يمكنك الانضمام مباشرة إلى مجموعة الفيسبوك، قناة التليجرام، ومتابعة كل جديد نقدمه للقادة أمثالك ..</p>
+        </div>
+    </div>
+     <div class="slide-footer">
+        <div class="footer-left">JPC JO TIP</div>
+        <div class="footer-right">المعرفة قوة، والمجتمع قوة مضاعفة ..</div>
+    </div>
+</div>
+
+<!-- Slide 12: Final Slide - Thank You & Contact -->
+<div class="slide-container">
+    <div class="slide-number">12 / 12</div>
+    <div class="slide-header">
+        <div class="module-name">النهاية</div>
+        <div class="chapter-name">والبداية...</div>
+    </div>
+    <div class="slide-content" style="text-align: center; justify-content: center;">
+        <img src="logo.png" alt="JPC JO Logo" style="width: 200px; margin: 0 auto 30px auto; opacity: 0.8;">
+        <h1 class="animated" style="font-size: 64px;">شكرا لالتزامكم</h1>
+        <p class="animated delay-1" style="font-size: 28px;">أتمنى أن تكون هذه الخطة هي الشرارة .. التي ستضيء مسيرتكم المهنية .. </p>
+        <p class="animated delay-2" style="font-size: 22px; color: var(--text-subtle); margin-top: 30px;">لأي استفسارات إضافية، أنا بالخدمة دائما ..<br><strong>الصيدلاني. عمرو النجار</strong></p>
+    </div>
+    <div class="slide-footer">
+        <div class="footer-left"><i class="fas fa-lightbulb tip-icon"></i> JPC JO TIP</div>
+        <div class="footer-right">التعلم رحلة لا تنتهي. ابقوا فضوليين، ابقوا قادة.</div>
+    </div>
+</div>
+
+<script>
+// Fullscreen functionality
+function toggleFullscreen() {
+    const elem = document.documentElement;
+    const fullscreenIcon = document.getElementById('fullscreenIcon');
+    
+    if (!document.fullscreenElement) {
+        elem.requestFullscreen().then(() => {
+            fullscreenIcon.className = 'fas fa-compress';
+        }).catch(err => {
+            console.log('Fullscreen error:', err);
+        });
+    } else {
+        document.exitFullscreen().then(() => {
+            fullscreenIcon.className = 'fas fa-expand';
+        });
+    }
+}
+
+// Listen for fullscreen changes
+document.addEventListener('fullscreenchange', function() {
+    const fullscreenIcon = document.getElementById('fullscreenIcon');
+    if (document.fullscreenElement) {
+        fullscreenIcon.className = 'fas fa-compress';
+    } else {
+        fullscreenIcon.className = 'fas fa-expand';
+    }
+});
+
+// Keyboard shortcut for fullscreen
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'f' || e.key === 'F11') {
+        e.preventDefault();
+        toggleFullscreen();
+    }
+});
+</script>
+
+</body>
+</html>
